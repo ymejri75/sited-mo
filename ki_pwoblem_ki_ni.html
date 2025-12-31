@@ -1,0 +1,3104 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KI PWOBLEM KI NI - Plomberie d'Urgence 24h/7j à Fort-de-France, Martinique</title>
+    <meta name="description" content="Service de plomberie 24h/7j à Fort-de-France. Intervention rapide, travail soigné. Note 5/5. Appelez +596 696 02 00 24">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-blue: #0D61A8; /* Logo / éléments principaux */
+            --secondary-blue: #135d9e; /* secondaire plus vif */
+            --accent-blue: #94A3B8; /* boutons et accents (subtle) */
+            --dark-navy: #062B4A; /* header / footer / nav background (authority) */
+            --light-blue: #5dade2;
+            --white: #FFFFFF;
+            --light-gray: #F1F5F9; /* section backgrounds / breathing space */
+            --lux-gold: #b88b3b; /* (kept) luxurious gold tone for icons */
+            --text-dark: #1F2933; /* main text */
+            --text-important: #135d9e; /* titres / éléments importants */
+            --text-light: #4B5563; /* secondary / muted text */
+            --page-bg: var(--white);
+            --success-green: #27ae60;
+        }
+
+        /* Dark theme overrides (applied when .dark-theme is on <html>) */
+        .dark-theme {
+            --primary-blue: #4DA3E6; /* CTAs adapted for dark */
+            --dark-navy: #062B4A; /* header / footer */
+            --accent-blue: #94A3B8; /* subtle accent */
+            --background: #0B1E2D; /* main dark background */
+            --surface: #102A3D; /* darker panels */
+            --text-dark: #E5E7EB; /* main text on dark */
+            --text-light: #9CA3AF; /* secondary text on dark */
+            --page-bg: var(--background);
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Open Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background: var(--page-bg);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Icon sprite (modern outline icons) */
+        .icon {
+            width: 1.1em;
+            height: 1.1em;
+            display: inline-block;
+            vertical-align: middle;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1003; /* above nav so header stays clickable */
+            background: transparent;
+            box-shadow: none;
+            padding: 0;
+            transition: all 0.3s ease;
+            /* allow header children to overflow so the mini-logo can be visible
+               without using fixed positioning or negative top values */
+            overflow: visible;
+        }
+        
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo:hover {
+            color: var(--accent-blue);
+            transform: scale(1.02);
+        }
+        
+        /* replaced emoji icon with an image logo */
+        .logo::before {
+            content: none;
+        }
+
+        .logo-img {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            display: inline-block;
+            border-radius: 8px;
+            transition: transform 0.18s ease, opacity 0.18s ease, width 0.18s ease, margin 0.18s ease;
+        }
+        .logo-text {
+            display: inline-block;
+            margin-left: 10px;
+            font-size: 18px;
+            letter-spacing: 1.5px;
+            color: inherit;
+            transition: opacity 0.18s ease, margin 0.18s ease, font-size 0.18s ease;
+            vertical-align: middle;
+        }
+
+        /* Theme toggle button (placed at right of header) */
+        .theme-toggle {
+            margin-left: auto;
+            width: 44px;
+            height: 36px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.08);
+            color: var(--white);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-size: 14px;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.04);
+            transform: translateY(-2px);
+        }
+
+        /* Light mode: style the moon button (visible in day mode) */
+        html:not(.dark-theme) .theme-toggle {
+            background: rgba(13,97,168,0.10);
+            color: var(--primary-blue);
+            border-color: rgba(13,97,168,0.18);
+        }
+
+        html:not(.dark-theme) .theme-toggle:hover {
+            background: rgba(13,97,168,0.16);
+            color: var(--white);
+        }
+
+        .theme-toggle .icon-sun,
+        .theme-toggle .icon-moon {
+            width: 18px;
+            height: 18px;
+            display: block;
+        }
+
+        /* Show moon when in light mode, show sun when in dark mode */
+        .dark-theme .theme-toggle .icon-sun { display: block; }
+        .dark-theme .theme-toggle .icon-moon { display: none; }
+        .theme-toggle .icon-sun { display: none; }
+        .theme-toggle .icon-moon { display: block; }
+
+        /* compact state hides the logo text when scrolling */
+        .logo.compact .logo-text {
+            opacity: 0;
+            margin-left: 0;
+            font-size: 0;
+            width: 0;
+            overflow: hidden;
+        }
+
+        /* also hide the logo image when compact (removes visual logo on scroll) */
+        .logo.compact .logo-img {
+            opacity: 0;
+            width: 0;
+            margin-right: 0;
+            transform: scale(0.85);
+            pointer-events: none;
+        }
+        
+        .burger-menu {
+            width: 32px;
+            height: 24px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 1004;
+            padding: 2px;
+            transition: all 0.3s ease;
+            order: -1;
+            margin-right: 12px;
+            position: relative;
+        }
+
+        /* mini logo that appears above the burger on scroll
+           - keep absolute positioning relative to the burger (no fixed)
+           - we rely on increasing header padding when `.scrolled` is active
+             so the mini-logo stays inside the header area and never exits
+             the viewport (no negative top). */
+        .burger-menu .mini-logo {
+            display: none;
+            position: absolute;
+            /* position the mini-logo just above the burger by default;
+               when header gains extra padding (see header.scrolled) the
+               logo will naturally sit inside that extra space */
+            bottom: calc(100% + 12px); /* increased spacing from burger */
+            left: 50%;
+            transform: translateX(-50%) translateY(6px);
+            transition: opacity 0.18s ease, transform 0.22s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .burger-menu .mini-logo-img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 8px;
+            display: block;
+            box-shadow: 0 10px 26px rgba(0,0,0,0.18);
+        }
+
+        /* when header is scrolled, add a smooth top padding so the mini-logo
+           sits fully inside the header and cannot overflow the viewport */
+        header.scrolled {
+            padding-top: 24px; /* increased dynamic space to accommodate larger gap */
+            transition: padding-top 220ms cubic-bezier(.2,.9,.2,1);
+        }
+
+        /* reveal mini-logo slightly lower so it doesn't touch the very top */
+        header.scrolled .burger-menu .mini-logo {
+            display: block;
+            opacity: 1;
+            transform: translateX(-50%) translateY(10px);
+        }
+
+        /*
+         Remove mini-logo background and shadow when scrolled.
+         - Keeps the mini-logo visually flat (no background rectangle)
+         - Also remove any shadow from the main logo while scrolled
+         - Use !important here to ensure it overrides inline/author styles
+         */
+        header.scrolled .burger-menu .mini-logo-img,
+        header.scrolled .logo-img {
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+
+        /* responsive: keep mini-logo proportional on small screens and reduce
+           header padding so it remains visually balanced */
+        @media (max-width: 640px) {
+            .burger-menu .mini-logo-img { width: 36px; height: 36px; }
+            header.scrolled { padding-top: 10px; }
+            header.scrolled .burger-menu .mini-logo { bottom: calc(100% + 4px); transform: translateX(-50%) translateY(8px); }
+        }
+
+
+        /* removed scrolled shadow */
+        
+        .burger-menu:hover span {
+            background: var(--accent-blue);
+        }
+        
+        .burger-menu span {
+            display: block;
+            height: 3px;
+            background: var(--white);
+            border-radius: 3px;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-origin: center;
+        }
+
+        /* Day mode: change burger bars color to primary blue for better visibility */
+        html:not(.dark-theme) .burger-menu span {
+            background: var(--primary-blue);
+        }
+        
+        .burger-menu.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+            background: var(--accent-blue);
+        }
+        
+        .burger-menu.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        
+        .burger-menu.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+            background: var(--accent-blue);
+        }
+        
+        nav {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 300px;
+            height: 100vh;
+            background: transparent;
+            padding: 100px 0 40px;
+            transition: left 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: none;
+            z-index: 1002;
+            overflow: hidden; /* container hides native scrollbar */
+            -webkit-overflow-scrolling: touch;
+            -ms-overflow-style: none; /* IE/Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+        
+        nav.active {
+            left: 0;
+        }
+
+        /* Hide webkit scrollbar for nav container */
+        nav::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+            background: transparent;
+        }
+
+        /* Scrollable inner area (links) with hidden scrollbar */
+        .nav-inner {
+            position: absolute;
+            inset: 0; /* fill the nav area */
+            padding: 96px 0 40px; /* lower the inner content so header area remains clickable */
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .nav-inner::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+            background: transparent;
+        }
+        
+        nav a {
+            display: block;
+            color: var(--white);
+            text-decoration: none;
+            padding: 16px 32px;
+            font-size: 15px;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--accent-blue);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        nav a:hover {
+            padding-left: 40px;
+            background: rgba(255,255,255,0.05);
+            color: var(--accent-blue);
+        }
+        
+        nav a:hover::before {
+            transform: scaleY(1);
+        }
+        
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 998;
+        }
+        
+        .nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Dark-mode specific element backgrounds */
+        /* keep header transparent in dark mode per user request */
+        .dark-theme header { background: transparent; }
+        /* keep nav transparent in dark mode as requested */
+        .dark-theme nav { background: transparent; }
+        .dark-theme footer { background: var(--dark-navy); color: var(--text-dark); }
+        .dark-theme .section-alt { background: var(--surface); }
+        .dark-theme .stat-card,
+        .dark-theme .service-card,
+        .dark-theme .contact-card { background: var(--surface); color: var(--text-dark); }
+        .dark-theme .hero-content { color: var(--text-dark); }
+        .dark-theme .trust-bar { background: linear-gradient(90deg, var(--primary-blue) 0%, var(--dark-navy) 100%); }
+
+        /* Ensure surface elements are dark in night mode */
+        .dark-theme .stat-card,
+        .dark-theme .service-card,
+        .dark-theme .contact-card,
+        .dark-theme .review-card,
+        .dark-theme .gallery-item,
+        .dark-theme .gallery-item-featured,
+        .dark-theme .lightbox-content,
+        .dark-theme .lightbox {
+            background: var(--surface) !important;
+            color: var(--text-dark) !important;
+            box-shadow: 0 6px 24px rgba(2,6,12,0.6) !important;
+        }
+
+        /* Adjust card accents and separators */
+        .dark-theme .stat-card::before,
+        .dark-theme .service-card::before {
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-blue));
+        }
+
+        /* Buttons and secondary panels */
+        .dark-theme .btn-secondary {
+            background: var(--surface);
+            color: var(--text-dark);
+            box-shadow: none;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .dark-theme .gallery-item img {
+            background: transparent;
+        }
+
+        /* In dark mode, letterbox bands match the page background */
+        .dark-theme .auto-compare > img,
+        .dark-theme .auto-compare .after-layer img {
+            background: var(--background);
+        }
+
+        /* Muted text in dark mode */
+        .dark-theme .section-subtitle,
+        .dark-theme p,
+        .dark-theme .stat-label,
+        .dark-theme .service-card p {
+            color: var(--text-light);
+        }
+
+        /* Darken contact form (devis), FAQ, hours, about */
+        .dark-theme .contact-form,
+        .dark-theme .contact-grid,
+        .dark-theme .contact-card,
+        .dark-theme .contact-link,
+        .dark-theme .contact-icon {
+            background: transparent;
+            color: var(--text-dark);
+        }
+
+        .dark-theme .contact-form form,
+        .dark-theme .contact-form .form-row,
+        .dark-theme .contact-form .form-group,
+        .dark-theme .contact-form input,
+        .dark-theme .contact-form textarea,
+        .dark-theme .contact-form select {
+            background: var(--surface);
+            color: var(--text-dark);
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .dark-theme .btn-submit {
+            background: linear-gradient(135deg, var(--primary-blue), #2f86b8);
+            color: var(--white);
+            box-shadow: 0 8px 32px rgba(13,24,36,0.45);
+            border: none;
+        }
+
+        /* FAQ */
+        .dark-theme .faq-section,
+        .dark-theme .faq-item,
+        .dark-theme .faq-answer,
+        .dark-theme .faq-question {
+            background: transparent;
+            color: var(--text-dark);
+            border-color: rgba(255,255,255,0.03);
+        }
+
+        /* Horaires */
+        .dark-theme .hours-container,
+        .dark-theme .hours-table,
+        .dark-theme .hours-table td,
+        .dark-theme .hours-table th {
+            background: transparent;
+            color: var(--text-dark);
+            border-color: rgba(255,255,255,0.04);
+        }
+
+        /* À propos */
+        .dark-theme .about-content,
+        .dark-theme .about-text,
+        .dark-theme .about-section,
+        .dark-theme .values-grid,
+        .dark-theme .value-item,
+        .dark-theme .why-choose-us,
+        .dark-theme .benefits-list li {
+            background: transparent;
+            color: var(--text-dark);
+        }
+
+        /* Ensure list markers and emojis are muted */
+        .dark-theme .value-icon,
+        .dark-theme .benefit-icon {
+            color: var(--accent-blue);
+        }
+
+        /* Hover states adapted for dark mode */
+        .dark-theme nav a:hover {
+            background: rgba(255,255,255,0.03);
+            color: var(--primary-blue);
+        }
+
+        .dark-theme nav a:hover::before {
+            transform: scaleY(1);
+            background: var(--primary-blue);
+        }
+
+        .dark-theme .burger-menu:hover span {
+            background: var(--primary-blue);
+        }
+
+        .dark-theme .logo:hover { color: var(--primary-blue); }
+
+        .dark-theme .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 32px rgba(77,163,230,0.18);
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #2f86b8 100%);
+        }
+
+        .dark-theme .btn-secondary:hover {
+            background: rgba(255,255,255,0.03);
+            color: var(--text-dark);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 28px rgba(2,6,12,0.5);
+        }
+
+        .dark-theme .gallery-item:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 10px 30px rgba(2,6,12,0.65);
+        }
+
+        .dark-theme .stat-card:hover,
+        .dark-theme .service-card:hover,
+        .dark-theme .review-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 40px rgba(2,6,12,0.6);
+        }
+
+        .dark-theme .trust-item:hover {
+            transform: scale(1.03);
+            color: var(--primary-blue);
+        }
+
+        .dark-theme .theme-toggle:hover {
+            background: rgba(255,255,255,0.03);
+            color: var(--primary-blue);
+            border-color: rgba(255,255,255,0.06);
+        }
+
+        /* FAQ & Horaires hover colors in dark mode */
+        .dark-theme .faq-question:hover {
+            background: rgba(77,163,230,0.08); /* subtle primary-blue tint */
+            color: var(--text-dark);
+        }
+
+        .dark-theme .hours-table tr:hover {
+            background: rgba(77,163,230,0.06); /* subtle tint for rows */
+            color: var(--text-dark);
+        }
+        
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            z-index: -2;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg, 
+                rgba(13, 36, 56, 0.4) 0%, 
+                rgba(26, 77, 122, 0.35) 50%,
+                rgba(13, 36, 56, 0.45) 100%
+            );
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: var(--white);
+            padding: 24px;
+            max-width: 900px;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(57, 142, 195, 0.9);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+            animation: pulse 2s infinite;
+        }
+        
+        .hero-content h1 {
+            font-size: clamp(32px, 6vw, 52px);
+            font-weight: 800;
+            margin-bottom: 16px;
+            text-shadow: 2px 4px 8px rgba(0,0,0,0.4);
+            line-height: 1.15;
+            letter-spacing: -0.5px;
+        }
+        
+        .hero-content h2 {
+            font-size: clamp(18px, 3vw, 26px);
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: var(--light-blue);
+            text-shadow: 1px 2px 4px rgba(0,0,0,0.4);
+        }
+        
+        .hero-content p {
+            font-size: clamp(15px, 2vw, 18px);
+            margin-bottom: 36px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 36px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 15px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #2f86b8 100%);
+            color: var(--white);
+            box-shadow: 0 6px 24px rgba(57, 142, 195, 0.35);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 32px rgba(57, 142, 195, 0.45);
+            background: linear-gradient(135deg, #4aa4d9 0%, #2f86b8 100%);
+        }
+        
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary-blue);
+            box-shadow: 0 6px 24px rgba(255, 255, 255, 0.25);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--light-gray);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 32px rgba(255, 255, 255, 0.35);
+        }
+        
+        .trust-bar {
+            background: linear-gradient(90deg, var(--primary-blue) 0%, var(--secondary-blue) 50%, var(--primary-blue) 100%);
+            color: var(--white);
+            padding: 20px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .trust-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        }
+        
+        .trust-items {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: transform 0.3s ease;
+        }
+        
+        .trust-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .trust-item span {
+            font-size: 24px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+        
+        .section {
+            /* increased horizontal padding to prevent header icons overlapping side content */
+            padding: 80px 96px;
+        }
+        
+        .section-alt {
+            background: var(--light-gray);
+        }
+        
+        .container {
+            /* slightly narrower max width so cards don't reach the very edges */
+            max-width: 1100px;
+            margin: 0 auto;
+            padding-left: 8px;
+            padding-right: 8px;
+        }
+
+        /* Responsive adjustments: keep extra side spacing on medium screens,
+           but restore tighter padding on small devices */
+        @media (max-width: 1100px) {
+            .section { padding: 64px 48px; }
+            .container { max-width: 100%; padding-left: 24px; padding-right: 24px; }
+        }
+
+        @media (max-width: 640px) {
+            .section { padding: 48px 20px; }
+            .header-container { padding: 12px 16px; }
+            .logo-img { width: 56px; height: 56px; }
+            .theme-toggle { width: 40px; height: 34px; }
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+        
+        .section-label {
+            display: inline-block;
+            color: var(--accent-blue);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+        
+        .section-title {
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 16px;
+            color: var(--text-important);
+            line-height: 1.2;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 0;
+            font-size: 16px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+        
+        .stat-card {
+            background: var(--white);
+            padding: 36px 24px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--light-blue));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+        
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .stat-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            display: block;
+        }
+        
+        .stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 40px;
+            font-weight: 800;
+            color: var(--accent-blue);
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            color: var(--text-light);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 48px;
+        }
+        
+        .service-card {
+            background: var(--white);
+            padding: 36px 28px;
+            border-radius: 20px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--secondary-blue));
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+        }
+        
+        .service-icon {
+            font-size: 52px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .service-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 14px;
+            line-height: 1.3;
+        }
+        
+        .service-card p {
+            color: var(--text-light);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin-top: 16px;
+        }
+        
+        .service-features li {
+            padding: 10px 0;
+            color: var(--text-dark);
+            font-size: 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .service-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .service-features li::before {
+            content: "✓";
+            color: var(--success-green);
+            font-weight: 700;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        
+        @media (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 14px 20px;
+            }
+            
+            .logo {
+                font-size: 16px;
+            }
+            
+            .logo::before {
+                font-size: 20px;
+            }
+
+            .logo-img {
+                width: 48px;
+                height: 48px;
+            }
+            
+            .hero {
+                min-height: 100vh;
+            }
+            
+            .hero-content {
+                padding: 20px;
+            }
+            
+            .hero-content h1 {
+                font-size: 28px;
+            }
+            
+            .hero-content h2 {
+                font-size: 18px;
+            }
+            
+            .hero-content p {
+                font-size: 15px;
+            }
+            
+            .section {
+                padding: 60px 32px;
+            }
+            
+            .section-title {
+                font-size: 26px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+            
+            .stat-card {
+                padding: 28px 16px;
+            }
+            
+            .stat-number {
+                font-size: 32px;
+            }
+            
+            .stat-icon {
+                font-size: 36px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .service-card {
+                padding: 28px 24px;
+            }
+            
+            .trust-items {
+                gap: 20px;
+            }
+            
+            .trust-item {
+                font-size: 13px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+                padding: 16px 28px;
+            }
+            
+            nav {
+                width: 100%;
+                left: -100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .stat-card {
+                padding: 24px 12px;
+            }
+            
+            .stat-number {
+                font-size: 28px;
+            }
+
+            .stat-label {
+                font-size: 12px;
+            }
+
+            .logo-img {
+                width: 36px;
+                height: 36px;
+            }
+
+            .section {
+                padding: 40px 16px;
+            }
+        }
+    </style>
+    <!-- SVG sprite: modern outline icons -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <symbol id="icon-alert" viewBox="0 0 24 24">
+            <path d="M12 3 L3 20h18L12 3z" />
+            <path d="M12 9v4" />
+            <circle cx="12" cy="17" r="1" style="fill:currentColor;stroke:none" />
+        </symbol>
+        <symbol id="icon-star" viewBox="0 0 24 24">
+            <path d="M12 17.3l-5.6 3 1.5-6.2L3 10l6.4-.6L12 4l2.6 5.4L21 10l-4.9 3.9 1.5 6.2z" />
+        </symbol>
+        <symbol id="icon-clock" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l4 2" />
+        </symbol>
+        <symbol id="icon-bolt" viewBox="0 0 24 24">
+            <path d="M13 2 L3 14h7l-1 8 10-12h-7z" />
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24">
+            <path d="M20 7l-11 11-5-5" />
+        </symbol>
+        <symbol id="icon-wrench" viewBox="0 0 24 24">
+            <path d="M21 8l-3-3-4 4-5-2-4 9 9-4 2-5 4-4z" />
+        </symbol>
+        <symbol id="icon-tools" viewBox="0 0 24 24">
+            <path d="M3 21l6-6M21 3l-6 6" />
+            <path d="M14 7l7-7" />
+        </symbol>
+        <symbol id="icon-droplet" viewBox="0 0 24 24">
+            <path d="M12 2.5c-3 4-6 7.5-6 10.5A6 6 0 0 0 12 22a6 6 0 0 0 6-9c0-3-3-6.5-6-10.5z" />
+        </symbol>
+        <symbol id="icon-building" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="1" />
+            <path d="M8 8h2M8 12h2M8 16h2M12 8h2M12 12h2M12 16h2" />
+        </symbol>
+        <symbol id="icon-target" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="5" />
+            <circle cx="12" cy="12" r="2" style="fill:currentColor;stroke:none" />
+        </symbol>
+        <symbol id="icon-phone" viewBox="0 0 24 24">
+            <path d="M22 16.92v3a2 2 0 0 1-2 2 19 19 0 0 1-8.63-3.07A19 19 0 0 1 3.07 6.63 2 2 0 0 1 5 4.07h3a2 2 0 0 1 2 1.66c.12 1.2.44 2.37.94 3.45a2 2 0 0 1-.45 2.11l-1.2 1.2a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.11-.45c1.08.5 2.25.82 3.45.94a2 2 0 0 1 1.66 2z" />
+        </symbol>
+        <symbol id="icon-map" viewBox="0 0 24 24">
+            <path d="M3 6l7-3 7 3v13l-7 3-7-3V6z" />
+            <circle cx="12" cy="9" r="1.5" style="fill:currentColor;stroke:none" />
+        </symbol>
+        <symbol id="icon-clipboard" viewBox="0 0 24 24">
+            <rect x="7" y="3" width="10" height="18" rx="1" />
+            <path d="M9 3h6" />
+        </symbol>
+        <symbol id="icon-envelope" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="1" />
+            <path d="M3 7l9 6 9-6" />
+        </symbol>
+        <symbol id="icon-paint-bucket" viewBox="0 0 24 24">
+            <path d="M19 11h-1.7c-.3 0-.6-.2-.8-.5l-.3-.5c-.2-.4-.6-.6-1-.6H8.8c-.4 0-.8.2-1 .6l-.3.5c-.2.3-.5.5-.8.5H5c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6c0-1.1-.9-2-2-2z" />
+            <path d="M12 3L7 8h10L12 3z" />
+            <circle cx="12" cy="16" r="2" style="fill:currentColor;stroke:none" />
+        </symbol>
+    </svg>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                <img src="logo.png" alt="KI PWOBLEM KI NI" class="logo-img">
+                <span class="logo-text">KI PWOBLEM KI NI</span>
+            </a>
+            <button class="theme-toggle" id="themeToggle" aria-pressed="false" title="Basculer mode nuit">
+                <!-- Sun icon (visible in dark-mode) -->
+                <svg class="icon-sun" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" fill="currentColor"/>
+                    <g stroke="currentColor" stroke-width="1.4" fill="none">
+                        <path d="M12 1v2" />
+                        <path d="M12 21v2" />
+                        <path d="M4.22 4.22l1.42 1.42" />
+                        <path d="M18.36 18.36l1.42 1.42" />
+                        <path d="M1 12h2" />
+                        <path d="M21 12h2" />
+                        <path d="M4.22 19.78l1.42-1.42" />
+                        <path d="M18.36 5.64l1.42-1.42" />
+                    </g>
+                </svg>
+                <!-- Moon icon (visible in light-mode) -->
+                <svg class="icon-moon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="currentColor"/>
+                </svg>
+            </button>
+            <div class="burger-menu" id="burgerMenu">
+                <a href="#" class="mini-logo" aria-hidden="true">
+                    <img src="logo.png" alt="logo" class="mini-logo-img">
+                </a>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <nav id="navMenu">
+        <div class="nav-inner">
+            <a href="#accueil">Accueil</a>
+            <a href="#services">Services</a>
+            <a href="#galerie">Galerie</a>
+            <a href="#avis">Avis Clients</a>
+            <a href="#apropos">À Propos</a>
+            <a href="#horaires">Horaires</a>
+            <a href="#contact">Contact</a>
+            <a href="tel:+596696020024" style="color: var(--accent-blue); font-weight: 700;">☎ +596 696 02 00 24</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="accueil">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="https://cdn.pixabay.com/video/2022/03/06/109878-685705831_large.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">🚨 Urgence 24h/7j</div>
+            <h1>Plomberie d'Urgence à Fort-de-France</h1>
+            <h2>KI PWOBLEM KI NI - Votre Plombier Expert en Martinique</h2>
+            <p>Intervention Rapide • Travail Soigné • Garantie de Satisfaction<br>Disponible Jour et Nuit pour tous vos besoins</p>
+            <div class="cta-buttons">
+                <a href="tel:+596696020024" class="btn btn-primary">☎ Appelez Maintenant</a>
+                <a href="#contact" class="btn btn-secondary">📋 Demander un Devis</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="trust-bar">
+        <div class="trust-items">
+            <div class="trust-item">
+                <span class="trust-icon">🏆</span>
+                <div>Note 5/5 - Avis Clients</div>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon">🕐</span>
+                <div>Disponible 24h/24 - 7j/7</div>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon">⚡</span>
+                <div>Intervention Rapide</div>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon">✅</span>
+                <div>Devis Gratuit</div>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Notre Expertise</span>
+                <h2 class="section-title">Votre Plombier de Confiance</h2>
+                <p class="section-subtitle">KI PWOBLEM KI NI est votre service de plomberie de confiance à Fort-de-France, Martinique. Avec une disponibilité 24 heures sur 24, 7 jours sur 7, nous intervenons rapidement pour résoudre tous vos problèmes de plomberie.</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-icon">🏆</span>
+                    <div class="stat-number">5/5</div>
+                    <div class="stat-label">Note Client Parfaite</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🕐</span>
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Disponibilité Totale</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">✅</span>
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Clients Satisfaits</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">⚡</span>
+                    <div class="stat-number">J+1</div>
+                    <div class="stat-label">Intervention Rapide</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Ce que nous offrons</span>
+                <h2 class="section-title">Nos Services de Plomberie</h2>
+                <p class="section-subtitle">Des solutions professionnelles pour tous vos besoins en plomberie, de l'urgence à la rénovation complète</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="service-icon">🚨</span>
+                    <h3>Interventions d'Urgence 24/7</h3>
+                    <p>Fuite d'eau en pleine nuit ? Canalisation bouchée le dimanche ? Nous intervenons immédiatement.</p>
+                    <ul class="service-features">
+                        <li>Réparation de fuites d'eau urgentes</li>
+                        <li>Débouchage de canalisations</li>
+                        <li>Dépannage de chauffe-eau</li>
+                        <li>Réparation de robinetterie</li>
+                        <li>Arrêt de dégâts des eaux</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <span class="service-icon">🛠️</span>
+                    <h3>Installation et Rénovation</h3>
+                    <p>Nous réalisons tous vos projets d'installation et de rénovation avec expertise et professionnalisme.</p>
+                    <ul class="service-features">
+                        <li>Installation complète de salles de bain</li>
+                        <li>Pose de cuisines équipées</li>
+                        <li>Installation de chauffe-eau</li>
+                        <li>Rénovation complète de plomberie</li>
+                        <li>Mise aux normes</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <span class="service-icon">🔧</span>
+                    <h3>Entretien et Maintenance</h3>
+                    <p>Un entretien régulier évite les pannes coûteuses et prolonge la durée de vie de vos installations.</p>
+                    <ul class="service-features">
+                        <li>Détartrage de chauffe-eau</li>
+                        <li>Nettoyage de canalisations</li>
+                        <li>Contrôle de robinetterie</li>
+                        <li>Inspection préventive</li>
+                        <li>Conseils personnalisés</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <span class="service-icon">💧</span>
+                    <h3>Détection et Réparation de Fuites</h3>
+                    <p>Notre expertise nous permet de détecter rapidement les fuites cachées et de les réparer.</p>
+                    <ul class="service-features">
+                        <li>Recherche de fuites cachées</li>
+                        <li>Détection sous dalles</li>
+                        <li>Localisation dans les murs</li>
+                        <li>Contrôle de surconsommation</li>
+                        <li>Réparation durable garantie</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <span class="service-icon">🏢</span>
+                    <h3>Services pour Professionnels</h3>
+                    <p>Nous accompagnons les entreprises, commerces et copropriétés dans leurs besoins.</p>
+                    <ul class="service-features">
+                        <li>Contrats d'entretien régulier</li>
+                        <li>Interventions sur sites commerciaux</li>
+                        <li>Plomberie nouvelles constructions</li>
+                        <li>Dépannages prioritaires</li>
+                        <li>Facturation adaptée</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <span class="service-icon">📋</span>
+                    <h3>Diagnostic et Conseil</h3>
+                    <p>Bénéficiez de notre expertise pour optimiser vos installations et réduire vos coûts.</p>
+                    <ul class="service-features">
+                        <li>Audit complet de plomberie</li>
+                        <li>Recommandations personnalisées</li>
+                        <li>Devis détaillé gratuit</li>
+                        <li>Solutions économiques</li>
+                        <li>Accompagnement projet</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="galerie">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Portfolio</span>
+                <h2 class="section-title">Nos Réalisations</h2>
+                <p class="section-subtitle">Découvrez quelques-uns de nos travaux de plomberie à Fort-de-France</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <!-- Avant/Après 1 -->
+                <div class="gallery-item auto-compare">
+                    <img src="https://lh3.googleusercontent.com/p/AF1QipP1yYBjkoctTuxYKbF8rF4VOKK3U4LxoXKlPT3-=w1920-h1080-k-no" alt="Avant 1" loading="lazy">
+                    <div class="after-layer">
+                        <img src="https://lh3.googleusercontent.com/p/AF1QipNAB66z5j6hRpUg0qJI2s8MBLlbP_e38B7JZWEX=w1920-h1080-k-no" alt="Après 1" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- Avant/Après 2 -->
+                <div class="gallery-item auto-compare">
+                    <img src="https://lh3.googleusercontent.com/p/AF1QipP32p54hEjArdPx5TNIv6OdVG4QsF9b74zB9fi_=w1920-h1080-k-no" alt="Avant 2" loading="lazy">
+                    <div class="after-layer">
+                        <img src="https://lh3.googleusercontent.com/p/AF1QipPAi2v0yrz0GLZMiLGrgoXQMU3g9KxkWgqk21Ke=w1920-h1080-k-no" alt="Après 2" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+            <img id="lightboxImg" src="" alt="Image agrandie">
+        </div>
+    </div>
+
+    <section class="section section-alt" id="avis">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Témoignages</span>
+                <h2 class="section-title">Ce Que Disent Nos Clients</h2>
+                <p class="section-subtitle">Note parfaite : 5/5 étoiles - 100% de satisfaction client</p>
+            </div>
+            
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">LB</div>
+                        <div class="review-author">
+                            <div class="review-name">Liéla B.</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Très bon professionnel, steeven connaît son métier, il explique très bien. Disponible et très réactif. Je le recommande"</p>
+                    <div class="review-badge">Client Vérifié</div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">MP</div>
+                        <div class="review-author">
+                            <div class="review-name">Maéva PASBEAU</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Très satisfaite. Intervention réalisée très rapidement, le lendemain de mon appel. Professionnel poli rassurant et efficace. Je recommande ! Merci encore et bonne continuation."</p>
+                    <div class="review-badge">Client Vérifié</div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">LL</div>
+                        <div class="review-author">
+                            <div class="review-name">Leon Lemony</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Merci Steeven pour ton professionnalisme et ta grande disponibilité et tes conseils d'expert... je vous recommande pour tous vos travaux sur mesures.... Léon fort the Cocoon"</p>
+                    <div class="review-badge">Client Vérifié</div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">EC</div>
+                        <div class="review-author">
+                            <div class="review-name">Elisabeth Corosine</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Le travail a été réalisé avec soin, dans le respect des délais et du lieu d'intervention. Depuis son passage, tout fonctionne parfaitement. Je recommande vivement KPKN Plomberie à toute personne cherchant un artisan fiable."</p>
+                    <div class="review-badge">Client Vérifié</div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">YC</div>
+                        <div class="review-author">
+                            <div class="review-name">Yves Chappé</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Steeven est un gars fiable! Je recommande fortement ses services !"</p>
+                    <div class="review-badge">Client Vérifié</div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">MC</div>
+                        <div class="review-author">
+                            <div class="review-name">Maryline Corman</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"J'ai eu recours aux services de Steeven au Canada. Non seulement il a trouvé une solution rapide et efficace au problème, mais en plus, il a pris le temps de me rassurer. Je recommande vivement son entreprise"</p>
+                    <div class="review-badge">Client Vérifié</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="apropos">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Qui Sommes-Nous</span>
+                <h2 class="section-title">À Propos de KI PWOBLEM KI NI</h2>
+                <p class="section-subtitle">Votre Expert Plomberie à Fort-de-France</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="about-intro"><strong>KI PWOBLEM KI NI</strong> est née d'une passion pour l'excellence en plomberie et d'un désir profond de servir la communauté de Fort-de-France avec intégrité et professionnalisme. Située au cœur du Quartier Bas Maternité, notre entreprise s'est rapidement imposée comme la référence en matière de services de plomberie en Martinique.</p>
+                    
+                    <div class="about-section">
+                        <h3>🎯 Notre Mission</h3>
+                        <p>Notre mission est simple mais ambitieuse : <strong>être disponible à tout moment pour résoudre vos problèmes de plomberie avec efficacité, transparence et respect</strong>. Nous croyons que chaque intervention, qu'elle soit urgente ou planifiée, mérite la même attention aux détails et le même engagement envers la satisfaction client.</p>
+                    </div>
+                    
+                    <div class="values-grid">
+                        <div class="value-item">
+                            <span class="value-icon">🕐</span>
+                            <div class="value-content">
+                                <strong>Disponibilité Totale</strong>
+                                <p>Nous sommes là quand vous avez besoin de nous, 24h/24, 7j/7.</p>
+                            </div>
+                        </div>
+                        <div class="value-item">
+                            <span class="value-icon">🎯</span>
+                            <div class="value-content">
+                                <strong>Professionnalisme</strong>
+                                <p>Chaque intervention selon les normes les plus élevées.</p>
+                            </div>
+                        </div>
+                        <div class="value-item">
+                            <span class="value-icon">💬</span>
+                            <div class="value-content">
+                                <strong>Transparence</strong>
+                                <p>Nous expliquons clairement les problèmes et solutions.</p>
+                            </div>
+                        </div>
+                        <div class="value-item">
+                            <span class="value-icon">🤝</span>
+                            <div class="value-content">
+                                <strong>Respect</strong>
+                                <p>Nous respectons votre domicile, votre temps et budget.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h3>👨‍🔧 Notre Expertise</h3>
+                        <p>Dirigée par <strong>Steeven</strong>, plombier professionnel reconnu pour son expertise technique et ses qualités humaines exceptionnelles, notre équipe possède les compétences et l'expérience nécessaires pour gérer tous types de travaux de plomberie. Notre note parfaite de 5/5 étoiles témoigne de notre engagement envers l'excellence.</p>
+                    </div>
+                    
+                    <div class="why-choose-us">
+                        <h3>✅ Pourquoi Choisir KI PWOBLEM KI NI ?</h3>
+                        <ul class="benefits-list">
+                            <li><span class="benefit-icon">✓</span> Disponibilité 24/7 - Nous ne fermons jamais</li>
+                            <li><span class="benefit-icon">✓</span> Intervention rapide - Souvent le jour même</li>
+                            <li><span class="benefit-icon">✓</span> Expertise reconnue - Professionnel qualifié</li>
+                            <li><span class="benefit-icon">✓</span> Satisfaction garantie - 100% de clients satisfaits</li>
+                            <li><span class="benefit-icon">✓</span> Local et fiable - Basé à Fort-de-France</li>
+                            <li><span class="benefit-icon">✓</span> Conseils gratuits - Nous prenons le temps de vous guider</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="horaires">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Disponibilité</span>
+                <h2 class="section-title">Horaires d'Ouverture</h2>
+                <p class="section-subtitle">Service d'Urgence 24h/24, 7j/7 - Toujours Disponible</p>
+            </div>
+            
+            <div class="hours-container">
+                <div class="hours-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Jour</th>
+                                <th>Horaires</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Lundi</strong></td>
+                                <td><span class="open-badge">Ouvert 24 heures</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mardi</strong></td>
+                                <td><span class="open-badge">Ouvert 24 heures</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mercredi</strong></td>
+                                <td><span class="open-badge">Ouvert 24 heures</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Jeudi</strong></td>
+                                <td><span class="open-badge">Ouvert 24 heures</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Vendredi</strong></td>
+                                <td><span class="open-badge">Ouvert 24 heures</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Samedi</strong></td>
+                                <td><span class="open-badge">Ouvert 24 heures</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dimanche</strong></td>
+                                <td><span class="open-badge">Ouvert 24 heures</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="emergency-box">
+                    <span class="emergency-icon">⚡</span>
+                    <h3>Aucune urgence n'attend !</h3>
+                    <p>Nous sommes joignables à tout moment pour intervenir rapidement sur vos problèmes de plomberie.</p>
+                    <a href="tel:+596696020024" class="btn btn-primary">📞 Appelez : +596 696 02 00 24</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">FAQ</span>
+                <h2 class="section-title">Questions Fréquentes</h2>
+                <p class="section-subtitle">Tout ce que vous devez savoir sur nos services</p>
+            </div>
+            
+            <div class="faq-section">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Intervenez-vous vraiment 24h/24 ?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Oui ! KI PWOBLEM KI NI est disponible 24 heures sur 24, 7 jours sur 7, y compris les week-ends et jours fériés. Appelez-nous à tout moment au +596 696 02 00 24.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Quel est votre délai d'intervention pour une urgence ?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Nous intervenons très rapidement, généralement le jour même pour les urgences. Dans de nombreux cas, nous sommes sur place dans les heures qui suivent votre appel.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Proposez-vous des devis gratuits ?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Oui, nous fournissons un diagnostic et un devis détaillé et transparent avant toute intervention. Aucun frais caché, tout est expliqué clairement.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Intervenez-vous dans toute la Martinique ?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Notre secteur principal est Fort-de-France et ses environs, mais nous intervenons également dans toute la Martinique. Contactez-nous pour confirmer notre disponibilité dans votre secteur.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Quels types de paiement acceptez-vous ?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Nous acceptons plusieurs modes de paiement pour votre confort. Contactez-nous pour plus d'informations sur les modalités de règlement.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Vos travaux sont-ils garantis ?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolument ! Nous garantissons tous nos travaux et assurons un suivi post-intervention. Votre satisfaction est notre priorité.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Contact</span>
+                <h2 class="section-title">Contactez-Nous</h2>
+                <p class="section-subtitle">Nous sommes disponibles 24h/24 pour répondre à vos besoins</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg></div>
+                    <h3>Téléphone</h3>
+                    <a href="tel:+596696020024" class="contact-link">+596 696 02 00 24</a>
+                    <p>Appelez-nous à tout moment, jour ou nuit, pour urgences et rendez-vous</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-map"></use></svg></div>
+                    <h3>Adresse</h3>
+                    <p><strong>KI PWOBLEM KI NI</strong><br>
+                    Quartier Bas Maternité<br>
+                    Rue du Dr Victor Fouche<br>
+                    97200 Fort-de-France<br>
+                    Martinique</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-map"></use></svg></div>
+                    <h3>Zone d'Intervention</h3>
+                    <p><strong>Fort-de-France</strong> et toute la Martinique<br><br>
+                    Nous nous déplaçons dans toute la région pour vos besoins en plomberie</p>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h3 class="form-title"><svg class="icon" aria-hidden="true"><use href="#icon-clipboard"></use></svg>&nbsp;Demande de Devis Gratuit</h3>
+                <form>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nom complet *</label>
+                            <input type="text" required placeholder="Votre nom">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Téléphone *</label>
+                            <input type="tel" required placeholder="+596...">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nature de la demande *</label>
+                            <select required>
+                                <option value="">Sélectionnez...</option>
+                                <option value="urgence">🚨 Urgence Plomberie</option>
+                                <option value="devis">📋 Demande de Devis</option>
+                                <option value="rdv">📅 Prise de Rendez-vous</option>
+                                <option value="info">ℹ️ Renseignement</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Adresse d'intervention</label>
+                            <input type="text" placeholder="Ville, quartier...">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label>Description du problème ou projet *</label>
+                        <textarea required placeholder="Décrivez votre besoin en détail..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Date/heure souhaitée (si non urgent)</label>
+                        <input type="datetime-local">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-submit"><svg class="icon" aria-hidden="true"><use href="#icon-envelope"></use></svg>&nbsp;Envoyer ma demande</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Prêt à Résoudre Votre Problème de Plomberie ?</h2>
+                <p>Contactez KI PWOBLEM KI NI dès maintenant pour une intervention rapide et professionnelle</p>
+                <div class="cta-buttons">
+                    <a href="tel:+596696020024" class="btn btn-primary">☎ Appelez : +596 696 02 00 24</a>
+                    <a href="#contact" class="btn btn-secondary">📧 Nous Contacter</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sticky-contact">
+        <a href="tel:+596696020024">
+            <span class="sticky-icon"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg></span>
+            <span class="sticky-text">Urgence ?</span>
+        </a>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo"><svg class="icon" aria-hidden="true"><use href="#icon-wrench"></use></svg>&nbsp;KI PWOBLEM KI NI</span>
+                    <p>Plomberie d'Urgence 24h/7j</p>
+                </div>
+                <div class="footer-info">
+                    <p>📍 Quartier Bas Maternité, Rue du Dr Victor Fouche, 97200 Fort-de-France, Martinique</p>
+                    <p>📞 <a href="tel:+596696020024">+596 696 02 00 24</a></p>
+                </div>
+                <div class="footer-rating">
+                    <span>⭐⭐⭐⭐⭐</span>
+                    <p>Note 5/5 - Service de plomberie professionnel en Martinique</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 KI PWOBLEM KI NI. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function(){
+            const toggle = document.getElementById('themeToggle');
+            const root = document.documentElement;
+            // initialize from localStorage
+            const saved = localStorage.getItem('site-theme');
+            if (saved === 'dark') root.classList.add('dark-theme');
+            // reflect initial icon state
+            if (root.classList.contains('dark-theme')) toggle && toggle.setAttribute('aria-pressed','true');
+
+            function setDark(on){
+                if(on) {
+                    root.classList.add('dark-theme');
+                    localStorage.setItem('site-theme','dark');
+                    toggle && toggle.setAttribute('aria-pressed','true');
+                } else {
+                    root.classList.remove('dark-theme');
+                    localStorage.setItem('site-theme','light');
+                    toggle && toggle.setAttribute('aria-pressed','false');
+                }
+            }
+
+            if(toggle){
+                toggle.addEventListener('click', function(){
+                    const isDark = root.classList.contains('dark-theme');
+                    setDark(!isDark);
+                });
+            }
+        })();
+    </script>
+
+    <style>
+        /* Gallery Styles */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 48px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            aspect-ratio: 4/3;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* show the entire photo without cropping */
+            object-position: center center; /* keep image centered inside the frame */
+            transition: transform 0.4s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(26, 77, 122, 0.8), rgba(13, 36, 56, 0.9));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-overlay span {
+            color: var(--white);
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-item-featured {
+            grid-column: span 2;
+        }
+
+        /* Keep before/after compare blocks side-by-side (one column each)
+           - use a wider aspect-ratio for a more cinematic presentation
+        */
+        .gallery-item.auto-compare {
+            aspect-ratio: 16/9; /* larger, more horizontal frame */
+        }
+
+        /* Auto-playing Before/After Compare (crossfade, no black bands) */
+        .auto-compare {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            aspect-ratio: 16/10;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+                /*
+                    Fill the compare container with the useful area of the image.
+                    - switch from `object-fit: contain` to `object-fit: cover` so
+                        letterboxing (black bars) is cropped out and the subject fills
+                        the frame while keeping aspect ratio
+                    - center the subject with `object-position`; adjust values if you
+                        need to bias the crop (e.g. `center 35%`)
+                    - container already has `overflow: hidden` so cropped areas are hidden
+                */
+                .auto-compare > img,
+                .auto-compare .after-layer img {
+                        display: block;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: contain; /* show the entire photo without cropping */
+                        object-position: center center; /* keep image centered inside the frame */
+                        background: transparent;
+                }
+
+        /* The "after" layer fades in/out over the base image */
+        .auto-compare .after-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            opacity: 0;
+            pointer-events: none;
+            animation: fadeLoop 8s ease-in-out infinite;
+            will-change: opacity;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+        }
+
+        @keyframes fadeLoop {
+            0% { opacity: 0; }
+            20% { opacity: 1; }
+            50% { opacity: 1; }
+            80% { opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        /* Slight offset between the two sections so they don't animate exactly the same */
+        .gallery-grid .auto-compare:nth-of-type(2) .after-layer {
+            animation-delay: 3s;
+        }
+
+        /* Tighter columns so images are larger and well-sized */
+        .gallery-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        @media (max-width: 1024px) {
+            /* On medium screens use a taller aspect ratio */
+            .auto-compare { aspect-ratio: 4/3; }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+
+        
+        /* Lightbox Styles */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+        
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 85vh;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background: var(--accent-blue);
+            color: var(--white);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .lightbox-close:hover {
+            background: var(--secondary-blue);
+            transform: rotate(90deg);
+        }
+
+        /* Reviews Styles */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 48px;
+        }
+        
+        .review-card {
+            background: var(--white);
+            padding: 32px 28px;
+            border-radius: 20px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 16px;
+            right: 24px;
+            font-size: 80px;
+            font-family: Georgia, serif;
+            color: var(--light-blue);
+            opacity: 0.15;
+            line-height: 1;
+        }
+        
+        .review-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .review-avatar {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        
+        .review-author {
+            flex: 1;
+        }
+        
+        .review-name {
+            font-weight: 700;
+            color: var(--primary-blue);
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+        
+        .review-stars {
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+        
+        .review-text {
+            color: var(--text-dark);
+            font-size: 15px;
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 16px;
+        }
+        
+        .review-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--success-green), #219653);
+            color: var(--white);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        /* About Section Styles */
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .about-text {
+            background: var(--white);
+            padding: 48px;
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+        }
+        
+        .about-intro {
+            font-size: 17px;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 32px;
+            padding-bottom: 32px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .about-section {
+            margin-bottom: 32px;
+        }
+        
+        .about-section h3 {
+            color: var(--primary-blue);
+            font-size: 22px;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+        
+        .about-section p {
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-size: 15px;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 32px 0;
+        }
+        
+        .value-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px;
+            background: var(--light-gray);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .value-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+        
+        .value-icon {
+            font-size: 32px;
+            flex-shrink: 0;
+        }
+        
+        .value-content strong {
+            display: block;
+            color: var(--primary-blue);
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+        
+        .value-content p {
+            color: var(--text-light);
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        .why-choose-us {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-navy) 100%);
+            padding: 32px;
+            border-radius: 20px;
+            margin-top: 32px;
+        }
+        
+        .why-choose-us h3 {
+            color: var(--white);
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .benefits-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .benefits-list li {
+            color: var(--white);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+        }
+        
+        .benefit-icon {
+            color: var(--accent-blue);
+            font-weight: 700;
+            font-size: 16px;
+        }
+        
+        /* Hours Section Styles */
+        .hours-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .hours-table {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+        }
+        
+        .hours-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .hours-table th {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 18px 24px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 15px;
+        }
+        
+        .hours-table td {
+            padding: 16px 24px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-size: 15px;
+        }
+        
+        .hours-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .hours-table tr:hover {
+            background: var(--light-gray);
+        }
+        
+        .open-badge {
+            background: linear-gradient(135deg, var(--success-green), #219653);
+            color: var(--white);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .emergency-box {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--secondary-blue) 100%);
+            padding: 40px 32px;
+            border-radius: 20px;
+            text-align: center;
+            color: var(--white);
+            box-shadow: 0 12px 40px rgba(57, 142, 195, 0.35);
+        }
+        
+        .emergency-icon {
+            font-size: 56px;
+            display: block;
+            margin-bottom: 16px;
+        }
+        
+        .emergency-box h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        
+        .emergency-box p {
+            font-size: 15px;
+            opacity: 0.95;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+        
+        .emergency-box .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            box-shadow: 0 6px 20px rgba(57,142,195,0.25);
+        }
+
+        .emergency-box .btn-primary:hover {
+            background: linear-gradient(135deg, #4aa4d9 0%, var(--secondary-blue) 100%);
+            transform: translateY(-3px);
+        }
+
+        /* FAQ Styles */
+        .faq-section {
+            max-width: 800px;
+            margin: 48px auto 0;
+        }
+        
+        .faq-item {
+            background: var(--white);
+            border-radius: 16px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+        }
+        
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 28px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background: var(--light-gray);
+        }
+        
+        .faq-toggle {
+            font-size: 24px;
+            color: var(--accent-blue);
+            font-weight: 300;
+            transition: transform 0.3s ease;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(57, 142, 195, 0.1);
+            border-radius: 50%;
+        }
+        
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding: 0 28px 24px;
+        }
+        
+        .faq-answer p {
+            color: var(--text-dark);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+        
+        /* Contact Styles */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 48px;
+        }
+        
+        .contact-card {
+            background: var(--white);
+            padding: 36px 28px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--secondary-blue));
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+        }
+        
+        .contact-icon {
+            font-size: 52px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .contact-card h3 {
+            color: var(--primary-blue);
+            font-size: 20px;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+        
+        .contact-card p {
+            color: var(--text-dark);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        
+        .contact-link {
+            display: inline-block;
+            color: var(--accent-blue);
+            font-size: 20px;
+            font-weight: 700;
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-link:hover {
+            color: var(--primary-blue);
+            transform: scale(1.05);
+        }
+        
+        /* Contact Form Styles */
+        .contact-form {
+            max-width: 700px;
+            margin: 56px auto 0;
+            background: var(--white);
+            padding: 48px;
+            border-radius: 24px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+        }
+        
+        .form-title {
+            text-align: center;
+            color: var(--primary-blue);
+            font-size: 24px;
+            margin-bottom: 32px;
+            font-weight: 700;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+        
+        .form-group label {
+            display: block;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e8ecf0;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(26, 77, 122, 0.1);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            margin-top: 16px;
+            padding: 18px 36px;
+            font-size: 16px;
+        }
+        
+        /* CTA Section Styles */
+        .cta-section {
+            background: linear-gradient(135deg, var(--dark-navy) 0%, var(--primary-blue) 100%);
+            padding: 80px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+        
+        .cta-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-section h2 {
+            color: var(--white);
+            font-size: clamp(26px, 4vw, 36px);
+            margin-bottom: 16px;
+            font-weight: 800;
+        }
+        
+        .cta-section p {
+            color: rgba(255,255,255,0.9);
+            font-size: 17px;
+            margin-bottom: 36px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-section .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Sticky Contact Button */
+        .sticky-contact {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .sticky-contact a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 16px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 0 8px 32px rgba(57, 142, 195, 0.45);
+            transition: all 0.3s ease;
+        }
+        
+        .sticky-contact a:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(57, 142, 195, 0.55);
+        }
+        
+        .sticky-icon {
+            font-size: 20px;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background: linear-gradient(135deg, var(--dark-navy) 0%, #071520 100%);
+            color: var(--white);
+            padding: 60px 24px 32px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .footer-brand {
+            text-align: left;
+        }
+        
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+        
+        .footer-brand p {
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+        }
+        
+        .footer-info {
+            text-align: center;
+        }
+        
+        .footer-info p {
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+        
+        .footer-info a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-info a:hover {
+            color: var(--light-blue);
+        }
+        
+        .footer-rating {
+            text-align: right;
+        }
+        
+        .footer-rating span {
+            font-size: 20px;
+            letter-spacing: 3px;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .footer-rating p {
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-bottom p {
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+        }
+        
+        /* Responsive Styles for Part 2 */
+        @media (max-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .gallery-item-featured {
+                grid-column: span 1;
+            }
+            
+            .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .contact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .contact-grid .contact-card:last-child {
+                grid-column: span 2;
+            }
+            
+            .hours-container {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 32px;
+            }
+            
+            .footer-brand,
+            .footer-rating {
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+            
+            .reviews-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .review-card {
+                padding: 28px 24px;
+            }
+            
+            .about-text {
+                padding: 32px 24px;
+            }
+            
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .benefits-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-grid .contact-card:last-child {
+                grid-column: span 1;
+            }
+            
+            .contact-form {
+                padding: 32px 24px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+            
+            .cta-section {
+                padding: 60px 20px;
+            }
+            
+            .cta-section .cta-buttons {
+                flex-direction: column;
+                max-width: 320px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .cta-section .btn {
+                width: 100%;
+            }
+            
+            .sticky-contact {
+                bottom: 16px;
+                right: 16px;
+            }
+            
+            .sticky-contact a {
+                padding: 14px 20px;
+                font-size: 14px;
+            }
+            
+            .sticky-text {
+                display: none;
+            }
+            
+            .sticky-contact a {
+                padding: 16px;
+                border-radius: 50%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            
+            .faq-question {
+                padding: 20px;
+                font-size: 15px;
+            }
+            
+            .faq-item.active .faq-answer {
+                padding: 0 20px 20px;
+            }
+            
+            .hours-table th,
+            .hours-table td {
+                padding: 14px 16px;
+                font-size: 14px;
+            }
+            
+            .emergency-box {
+                padding: 32px 24px;
+            }
+            
+            .emergency-icon {
+                font-size: 44px;
+            }
+            
+            .emergency-box h3 {
+                font-size: 20px;
+            }
+        }
+
+        /* Remove shadows and hover effects for auto-compare blocks */
+        .gallery-item.auto-compare,
+        .auto-compare {
+            box-shadow: none !important;
+            -webkit-box-shadow: none !important;
+            transform: none !important;
+        }
+
+        .gallery-item.auto-compare:hover,
+        .gallery-item.auto-compare:active {
+            transform: none !important;
+            box-shadow: none !important;
+        }
+    </style>
+
+    <script>
+        // Burger Menu Toggle
+        const burgerMenu = document.getElementById('burgerMenu');
+        const navMenu = document.getElementById('navMenu');
+        const navOverlay = document.getElementById('navOverlay');
+        
+        function toggleMenu() {
+            burgerMenu.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            navOverlay.classList.toggle('active');
+            document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
+        }
+        
+        burgerMenu.addEventListener('click', toggleMenu);
+        navOverlay.addEventListener('click', toggleMenu);
+        
+        // Close menu when clicking on a link
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (navMenu.classList.contains('active')) {
+                    toggleMenu();
+                }
+            });
+        });
+        
+        // Lightbox Gallery
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            lightboxImg.src = src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close lightbox with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+        
+        // Close lightbox when clicking outside image
+        document.getElementById('lightbox').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeLightbox();
+            }
+        });
+        
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', function() {
+                const isActive = item.classList.contains('active');
+                
+                // Close all items
+                faqItems.forEach(i => i.classList.remove('active'));
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 70;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Video Autoplay
+        window.addEventListener('load', function() {
+            const video = document.querySelector('.hero-video');
+            if (video) {
+                video.play().catch(function(error) {
+                    console.log('Video autoplay prevented:', error);
+                });
+            }
+        });
+        
+        // Form Submission
+        const contactForm = document.querySelector('.contact-form form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Merci pour votre demande ! Nous vous contacterons très rapidement au +596 696 02 00 24.');
+                this.reset();
+            });
+        }
+        
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for animation
+        document.querySelectorAll('.service-card, .stat-card, .review-card, .gallery-item, .contact-card, .faq-item, .value-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+        
+        // Keep header transparent and toggle compact logo on scroll
+        window.addEventListener('scroll', () => {
+            const logo = document.querySelector('.logo');
+            const headerEl = document.querySelector('header');
+            if (!logo || !headerEl) return;
+            if (window.scrollY > 50) {
+                logo.classList.add('compact');
+                headerEl.classList.add('scrolled');
+            } else {
+                logo.classList.remove('compact');
+                headerEl.classList.remove('scrolled');
+            }
+        });
+    </script>
+
+</body>
+</html>
